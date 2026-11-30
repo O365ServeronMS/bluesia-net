@@ -1,8 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import LandingPage from '../components/LandingPage.astro';
+import MaintenanceLayout from '../layouts/MaintenanceLayout.astro';
+import MaintenancePage from '../components/MaintenancePage.astro';
+
+// Trang chủ tạm thời hiển thị thông báo bảo trì (Clay theme).
+// Để khôi phục landing page: dùng lại BaseLayout + LandingPage.astro
+// như nội dung index.astro gốc trong lịch sử Git.
 ---
 
-<BaseLayout>
-  <LandingPage />
-</BaseLayout>
+<MaintenanceLayout>
+  <MaintenancePage />
+</MaintenanceLayout>
