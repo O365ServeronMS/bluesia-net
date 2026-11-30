@@ -2,6 +2,10 @@
 
 Landing page xanh mướt của **Bluesia Investment Group** — nhanh, nhẹ và chạy bằng năng lượng tái tạo (gần như vậy 😄).
 
+> ⚠️ **Trạng thái hiện tại:** Trang chủ đang tạm thời hiển thị thông báo bảo trì. Trang này dùng `MaintenanceLayout.astro` + `MaintenancePage.astro` + `maintenance.css`, được chặn index qua `robots.txt`, `_headers` và meta `noindex`. Code landing gốc vẫn còn nguyên trong `BaseLayout.astro`, `LandingPage.astro`, `variables.css`, `base.css`, `main.css` và `main.js` để khôi phục nhanh.
+>
+> Để đưa landing page lên lại: đổi `src/pages/index.astro` như bản gốc trong lịch sử Git (dùng `BaseLayout` + `LandingPage`), rồi khôi phục `robots.txt` / `sitemap.xml` / `_headers` nếu cần.
+
 ## 🧰 Có gì bên trong?
 
 - 🚀 Astro static site
