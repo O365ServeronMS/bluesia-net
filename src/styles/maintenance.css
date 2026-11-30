@@ -169,14 +169,22 @@ h1 {
   margin: 0;
   min-height: 100svh;
   overflow: hidden;
-  background: var(--raised);
+  background: var(--paper);
 }
 
 .photo-panel picture {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px);
-  mask-image: linear-gradient(90deg, transparent 0, #000 64px);
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.12) 48px,
+    rgba(0, 0, 0, 0.5) 128px,
+    #000 240px);
+  mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.12) 48px,
+    rgba(0, 0, 0, 0.5) 128px,
+    #000 240px);
 }
 
 .photo-panel img {
@@ -186,10 +194,24 @@ h1 {
   object-position: center;
 }
 
+/* Blur only the seam, so the photo eases into the paper tone. */
+.photo-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 32px, #000 112px, transparent 232px);
+  mask-image: linear-gradient(90deg, transparent 32px, #000 112px, transparent 232px);
+}
+
 .photo-panel::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
+  z-index: 1;
   height: 160px;
   background: linear-gradient(180deg, transparent, rgba(20, 16, 12, 0.55));
   pointer-events: none;
@@ -197,7 +219,7 @@ h1 {
 
 .photo-panel figcaption {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: 40px;
   right: 40px;
   bottom: 32px;
@@ -218,6 +240,7 @@ h1 {
 
   .photo-panel { min-height: 0; aspect-ratio: 4 / 3; }
   .photo-panel picture { -webkit-mask-image: none; mask-image: none; }
+  .photo-panel::before { display: none; }
   .photo-panel figcaption { left: 24px; right: 24px; bottom: 20px; }
 }
 
